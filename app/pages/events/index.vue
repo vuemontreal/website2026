@@ -78,7 +78,7 @@
       </section>
 
       <!-- Section Passés -->
-      <section>
+      <section id="past">
         <h2 class="mb-6 text-2xl font-bold">
           {{ $t('events.past') }}
         </h2>

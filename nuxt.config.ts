@@ -66,6 +66,16 @@ export default defineNuxtConfig({
     resendApiKey: process.env.RESEND_API_KEY || '',
     contactToEmail: process.env.CONTACT_TO_EMAIL || '',
     contactFromEmail: process.env.CONTACT_FROM_EMAIL || 'Vue Montreal <onboarding@resend.dev>',
+    /**
+     * Configuration Cloudflare R2 (côté serveur uniquement)
+     */
+    r2AccountId: process.env.R2_ACCOUNT_ID || '',
+    r2AccessKeyId: process.env.R2_ACCESS_KEY_ID || '',
+    r2SecretAccessKey: process.env.R2_SECRET_ACCESS_KEY || '',
+    r2BucketName: process.env.R2_BUCKET_NAME || '',
+    r2PublicUrl: process.env.R2_PUBLIC_URL || '',
+    r2Endpoint: process.env.R2_ENDPOINT || '',
+    r2MeetupsMedleyPrefix: process.env.R2_MEETUPS_MEDLEY_PREFIX || 'events/meetups-medley/',
     public: {
       siteUrl: process.env.NUXT_PUBLIC_SITE_URL || 'https://vuemontreal.ca',
       contactEmail: process.env.NUXT_CONTACT_EMAIL || 'contact@vuemontreal.org',

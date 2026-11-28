@@ -174,6 +174,59 @@
       </div>
     </section>
 
+    <!-- Section preuve sociale avec photos d'événements passés -->
+    <section class="rounded-3xl border border-gray-200/80 bg-white p-5 py-10 shadow-sm dark:border-gray-800 dark:bg-gray-900/50 sm:p-12 sm:py-16">
+      <div class="mx-auto max-w-3xl text-center">
+        <h2 class="text-2xl font-bold tracking-tight text-gray-900 dark:text-white sm:text-3xl md:text-4xl">
+          {{ $t('home.socialProofTitle') }}
+        </h2>
+        <p class="mt-4 text-base leading-relaxed text-gray-600 dark:text-gray-300 sm:text-lg">
+          {{ $t('home.socialProofDesc') }}
+        </p>
+      </div>
+
+      <div class="mt-10">
+        <!-- Photos R2 -->
+        <div v-if="socialPhotos.length" class="columns-2 gap-4 space-y-4 sm:columns-3">
+          <div
+            v-for="(item, idx) in socialPhotos"
+            :key="item.fullUrl || item.thumbUrl || idx"
+            class="break-inside-avoid overflow-hidden rounded-2xl border border-gray-200/80 bg-gray-100 shadow-sm dark:border-gray-800 dark:bg-gray-800"
+          >
+            <NuxtImg
+              :src="item.thumbUrl || item.fullUrl"
+              :alt="item.alt || 'Vue Montreal'"
+              class="block h-auto w-full object-cover"
+              loading="lazy"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- Encart ressources des événements passés (slides, photos, vidéos) -->
+      <div class="mt-10 flex flex-col gap-5 rounded-2xl border border-primary/20 bg-primary/5 p-5 dark:border-primary/25 dark:bg-primary/10 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+        <div class="flex items-start gap-4">
+          <div class="flex size-11 shrink-0 items-center justify-center rounded-xl bg-primary/15 text-primary">
+            <UIcon name="i-heroicons-presentation-chart-bar" class="size-6" />
+          </div>
+          <div class="min-w-0">
+            <h3 class="text-base font-semibold text-gray-900 dark:text-white sm:text-lg">
+              {{ $t('home.pastResourcesTitle') }}
+            </h3>
+            <p class="mt-1 text-sm leading-relaxed text-gray-600 dark:text-gray-300">
+              {{ $t('home.pastResourcesDesc') }}
+            </p>
+          </div>
+        </div>
+        <NuxtLink
+          :to="localePath('/events#past')"
+          class="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-inverted shadow-sm transition hover:opacity-90 sm:min-h-0"
+        >
+          {{ $t('home.pastResourcesCta') }}
+          <UIcon name="i-heroicons-arrow-right" class="size-4 shrink-0" />
+        </NuxtLink>
+      </div>
+    </section>
     <!-- Pourquoi rejoindre Vue Montréal ? -->
     <section class="rounded-3xl border border-gray-200/80 bg-gray-50/50 p-5 py-10 shadow-sm dark:border-gray-800 dark:bg-gray-900/20 sm:p-12 sm:py-16">
       <div class="mx-auto max-w-3xl text-center">
@@ -388,6 +441,14 @@ const siteConfig = useSiteConfig()
 const { locale, t } = useI18n()
 const localePath = useLocalePath()
 const newsletterEmail = ref('')
+const masonryPlaceholders = [
+  'aspect-[4/3]',
+  'aspect-[3/4]',
+  'aspect-square',
+  'aspect-[4/5]',
+  'aspect-[16/10]',
+  'aspect-[3/4]',
+]
 
 usePageSeo({
   title: t('seo.home.title'),
@@ -414,6 +475,12 @@ useJsonLd({
 function onNewsletterSubmit(e: Event) {
   if (!siteConfig.newsletterUrl) e.preventDefault()
 }
+
+const { data: socialPhotos } = await useFetch<{ thumbUrl: string; fullUrl: string; alt: string }[]>('/api/public/medley-photos', {
+  key: 'home-medley-photos',
+  getCachedData: (key) => useNuxtData(key).data.value,
+  default: () => [],
+})
 
 const { data: rawEvents, pending } = await useFetch<any[]>('/api/public/events', {
   key: computed(() => `events-home-${locale.value}`),
